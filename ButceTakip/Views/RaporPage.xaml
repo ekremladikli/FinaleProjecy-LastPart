@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ButceTakip.Views.RaporPage"
+             Title="Durum Raporu"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
+        
+        <Frame BackgroundColor="#4CAF50" Padding="20" CornerRadius="15">
+            <VerticalStackLayout>
+                <Label Text="TOPLAM GELİR" TextColor="White" HorizontalOptions="Center"/>
+                <Label x:Name="GelirLabel" Text="0 ₺" FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="#F44336" Padding="20" CornerRadius="15">
+            <VerticalStackLayout>
+                <Label Text="TOPLAM GİDER" TextColor="White" HorizontalOptions="Center"/>
+                <Label x:Name="GiderLabel" Text="0 ₺" FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="#607D8B" Padding="20" CornerRadius="15">
+            <VerticalStackLayout>
+                <Label Text="NET DURUM" TextColor="White" HorizontalOptions="Center"/>
+                <Label x:Name="NetLabel" Text="0 ₺" FontSize="30" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Verileri Yenile" Clicked="OnYenileClicked" BackgroundColor="#333" TextColor="White" Margin="0,20,0,0"/>
+
+    </VerticalStackLayout>
+</ContentPage>

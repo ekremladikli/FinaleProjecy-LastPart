@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:ButceTakip.Converters"
+             x:Class="ButceTakip.Views.OzetPage"
+             Title="Bütçe Özeti"
+             BackgroundColor="#F5F5F5">
+
+    <ContentPage.Resources>
+        <converters:ColorConverter x:Key="ColorConv" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *" Padding="15" RowSpacing="20">
+        
+        
+        <Frame Grid.Row="0" BackgroundColor="#2196F3" CornerRadius="15" HasShadow="True">
+            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                <Label Text="Toplam Bakiye" TextColor="White" FontSize="18" HorizontalOptions="Center"/>
+                <Label x:Name="BakiyeLabel" Text="0.00 ₺" TextColor="White" FontSize="40" FontAttributes="Bold" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+            <Label Text="Son Hareketler" FontSize="20" FontAttributes="Bold" TextColor="#333"/>
+            
+            <CollectionView x:Name="SonIslemlerListe">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15" Margin="0,5" CornerRadius="10" BackgroundColor="White" BorderColor="Transparent">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding Baslik}" FontSize="16" TextColor="Black" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Tarih, StringFormat='{0:dd.MM.yyyy}'}" FontSize="12" TextColor="Gray"/>
+                                </VerticalStackLayout>
+                                
+                                <Label Grid.Column="1" 
+                                       Text="{Binding Tutar, StringFormat='{0} ₺'}" 
+                                       TextColor="{Binding GelirMi, Converter={StaticResource ColorConv}}"
+                                       FontSize="18" FontAttributes="Bold" 
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="Henüz işlem yok." TextColor="Gray" HorizontalOptions="Center"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

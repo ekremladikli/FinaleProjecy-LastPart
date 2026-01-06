@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ButceTakip.Views.EklePage"
+             Title="Yeni İşlem Ekle"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label Text="İşlem Türü" FontSize="16" TextColor="Gray"/>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button x:Name="BtnGelir" Text="GELİR" BackgroundColor="#4CAF50" Clicked="TurSecildi" Opacity="0.5"/>
+            <Button x:Name="BtnGider" Text="GİDER" BackgroundColor="#F44336" Clicked="TurSecildi" Grid.Column="1" Opacity="0.5"/>
+        </Grid>
+
+        <Label Text="Açıklama" FontSize="16" TextColor="Gray"/>
+        <Entry x:Name="BaslikEntry" Placeholder="Örn: Market" FontSize="18"/>
+
+        <Label Text="Tutar (₺)" FontSize="16" TextColor="Gray"/>
+        <Entry x:Name="TutarEntry" Keyboard="Numeric" Placeholder="0.00" FontSize="18"/>
+
+        <Label Text="Tarih" FontSize="16" TextColor="Gray"/>
+        <DatePicker x:Name="TarihSecici" Format="dd/MM/yyyy"/>
+
+        <Button Text="Kaydet" Clicked="OnKaydetClicked" BackgroundColor="#2196F3" CornerRadius="10" HeightRequest="50" Margin="0,20,0,0"/>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ButceTakip.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ButceTakip.Views"
+    Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <Tab Title="Özet" Icon="dotnet_bot.png">
+            <ShellContent ContentTemplate="{DataTemplate views:OzetPage}" />
+        </Tab>
+        <Tab Title="Ekle" Icon="dotnet_bot.png">
+            <ShellContent ContentTemplate="{DataTemplate views:EklePage}" />
+        </Tab>
+        <Tab Title="Geçmiş" Icon="dotnet_bot.png">
+            <ShellContent ContentTemplate="{DataTemplate views:GecmisPage}" />
+        </Tab>
+        <Tab Title="Rapor" Icon="dotnet_bot.png">
+            <ShellContent ContentTemplate="{DataTemplate views:RaporPage}" />
+        </Tab>
+    </TabBar>
+</Shell>
